@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre de Formation Professionnelle - Nouvelles Technologies</title>
+    <meta name="description" content="Formations certifiantes en nouvelles technologies avec accompagnement personnalisé pour votre insertion professionnelle.">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#3b82f6',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 1s ease-in-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* Custom clip-path shapes */
+        .clip-hero {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        
+       
+        
+        .clip-testimonials {
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 90%);
+        }
+        
+        .clip-cta {
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 90%);
+        }
+        
+        /* Smooth transitions */
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-light antialiased">
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/1234567890?text=Bonjour,%20je%20suis%20intéressé%20par%20vos%20formations" 
+       class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all animate-bounce"
+       aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+    
+    <!-- Header Sticky -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#accueil" class="flex items-center space-x-2">
+                <img src="logoentrepreneur.jpeg" alt="" width="55px" height="25px">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#accueil" class="font-medium text-dark hover:text-primary transition-all">Accueil</a>
+                <a href="#apropos" class="font-medium text-dark hover:text-primary transition-all">À propos</a>
+                <a href="#formations" class="font-medium text-dark hover:text-primary transition-all">Formations</a>
+                <a href="#temoignages" class="font-medium text-dark hover:text-primary transition-all">Témoignages</a>
+                <a href="#contact" class="font-medium text-dark hover:text-primary transition-all">Contact</a>
+                <a href="#contact" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg font-medium transition-all">Réserver</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-dark focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#accueil" class="font-medium text-dark hover:text-primary transition-all py-2 border-b border-gray-100">Accueil</a>
+                <a href="#apropos" class="font-medium text-dark hover:text-primary transition-all py-2 border-b border-gray-100">À propos</a>
+                <a href="#formations" class="font-medium text-dark hover:text-primary transition-all py-2 border-b border-gray-100">Formations</a>
+                <a href="#temoignages" class="font-medium text-dark hover:text-primary transition-all py-2 border-b border-gray-100">Témoignages</a>
+                <a href="#contact" class="font-medium text-dark hover:text-primary transition-all py-2 border-b border-gray-100">Contact</a>
+                <a href="#contact" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg font-medium text-center transition-all">Réserver</a>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Hero Section -->
+        <section id="accueil" class="relative bg-gradient-to-r from-primary to-secondary text-white clip-hero"> 
+            <div class="container mx-auto px-4 py-24 md:py-32">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl mb-6 animate-fade-in">
+                        Remplissez la tête et laissez la tête remplir vos poches.
+                    </h1>
+                    <p class="text-xl mb-8 opacity-90">
+                        Formations certifiantes en nouvelles technologies pour booster votre carrière professionnelle.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#formations" class="bg-white hover:bg-gray-100 text-primary px-6 py-3 rounded-lg font-medium transition-all shadow-lg">
+                            Voir les formations
+                        </a>
+                        <a href="#contact" class="bg-transparent hover:bg-white/10 border-2 border-white text-white px-6 py-3 rounded-lg font-medium transition-all">
+                            Réserver maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-16 bg-light"></div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="apropos" class="py-16 md:py-24 bg-white clip-about">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="font-display font-bold text-3xl md:text-4xl text-dark mb-4">
+                        Qui sommes-nous ?
+                    </h2>
+                    <p class="max-w-2xl mx-auto text-lg text-gray-600">
+                        Un centre de formation professionnelle dédié à l'excellence dans les nouvelles technologies, avec une approche pratique et des formateurs experts.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-light p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                        <div class="w-14 h-14 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-certificate text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Formations certifiantes</h3>
+                        <p class="text-gray-600">Des diplômes reconnus par l'industrie pour valoriser votre CV.</p>
+                    </div>
+                    
+                    <div class="bg-light p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                        <div class="w-14 h-14 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-user-graduate text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Accompagnement personnalisé</h3>
+                        <p class="text-gray-600">Des mentors dédiés pour suivre votre progression.</p>
+                    </div>
+                    
+                    <div class="bg-light p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                        <div class="w-14 h-14 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Ambiance d'apprentissage</h3>
+                        <p class="text-gray-600">Un environnement stimulant pour maximiser votre potentiel.</p>
+                    </div>
+                    
+                    <div class="bg-light p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
+                        <div class="w-14 h-14 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-briefcase text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Insertion professionnelle</h3>
+                        <p class="text-gray-600">Partenariats avec les entreprises pour votre emploi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Formations Section -->
+        <section id="formations" class="py-16 md:py-24 bg-light">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="font-display font-bold text-3xl md:text-4xl text-dark mb-4">
+                        Nos domaines de formation
+                    </h2>
+                    <p class="max-w-2xl mx-auto text-lg text-gray-600">
+                        Découvrez nos parcours adaptés à tous niveaux pour maîtriser les technologies de demain.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Formation 1 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center text-white">
+                            <i class="fas fa-laptop-code text-6xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Développement Web Fullstack</h3>
+                            <p class="text-gray-600 mb-4">Maîtrisez les technologies frontend et backend pour créer des applications web modernes.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium bg-primary/10 text-primary px-3 py-1 rounded-full">6 semaines</span>
+                                <a href="#" class="text-primary font-medium hover:text-secondary transition-all">
+                                    En savoir plus <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formation 2 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center text-white">
+                            <i class="fas fa-mobile-alt text-6xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Développement Mobile</h3>
+                            <p class="text-gray-600 mb-4">Créez des applications iOS et Android avec les frameworks les plus populaires.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium bg-primary/10 text-primary px-3 py-1 rounded-full">8 semaines</span>
+                                <a href="#" class="text-primary font-medium hover:text-secondary transition-all">
+                                    En savoir plus <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formation 3 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center text-white">
+                            <i class="fas fa-brain text-6xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Intelligence Artificielle</h3>
+                            <p class="text-gray-600 mb-4">Initiation aux concepts du machine learning et deep learning pour les applications pratiques.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium bg-primary/10 text-primary px-3 py-1 rounded-full">10 semaines</span>
+                                <a href="#" class="text-primary font-medium hover:text-secondary transition-all">
+                                    En savoir plus <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formation 4 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-r from-red-400 to-red-600 flex items-center justify-center text-white">
+                            <i class="fas fa-shield-alt text-6xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Cybersécurité</h3>
+                            <p class="text-gray-600 mb-4">Apprenez à protéger les systèmes contre les cyberattaques et les vulnérabilités.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium bg-primary/10 text-primary px-3 py-1 rounded-full">6 semaines</span>
+                                <a href="#" class="text-primary font-medium hover:text-secondary transition-all">
+                                    En savoir plus <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formation 5 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-r from-yellow-400 to-yellow-600 flex items-center justify-center text-white">
+                            <i class="fas fa-chart-line text-6xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Data Science</h3>
+                            <p class="text-gray-600 mb-4">Transformez les données en insights avec Python, SQL et les outils d'analyse modernes.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium bg-primary/10 text-primary px-3 py-1 rounded-full">8 semaines</span>
+                                <a href="#" class="text-primary font-medium hover:text-secondary transition-all">
+                                    En savoir plus <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formation 6 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        <div class="h-48 bg-gradient-to-r from-indigo-400 to-indigo-600 flex items-center justify-center text-white">
+                            <i class="fas fa-cloud text-6xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Cloud Computing</h3>
+                            <p class="text-gray-600 mb-4">Maîtrisez AWS, Azure et GCP pour déployer des applications évolutives dans le cloud.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium bg-primary/10 text-primary px-3 py-1 rounded-full">6 semaines</span>
+                                <a href="#" class="text-primary font-medium hover:text-secondary transition-all">
+                                    En savoir plus <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-flex items-center text-primary font-medium hover:text-secondary transition-all">
+                        Voir toutes nos formations <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Témoignages Section -->
+        <section id="temoignages" class="py-16 md:py-24 bg-white clip-testimonials">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="font-display font-bold text-3xl md:text-4xl text-dark mb-4">
+                        Ils témoignent
+                    </h2>
+                    <p class="max-w-2xl mx-auto text-lg text-gray-600">
+                        Découvrez ce que nos anciens apprenants disent de leur expérience avec nous.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Témoignage 1 -->
+                    <div class="bg-light p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4">
+                                <i class="fas fa-user text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Marie D.</h4>
+                                <p class="text-sm text-gray-500">Développeuse Fullstack</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "La formation m'a permis d'acquérir des compétences concrètes qui m'ont ouvert les portes de mon emploi actuel. Les formateurs sont vraiment à l'écoute."
+                        </p>
+                        <div class="mt-4 text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Témoignage 2 -->
+                    <div class="bg-light p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4">
+                                <i class="fas fa-user text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Jean K.</h4>
+                                <p class="text-sm text-gray-500">Data Scientist</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "Approche très pratique avec des cas concrets. J'ai pu appliquer directement ce que j'ai appris dans mon travail. Je recommande vivement !"
+                        </p>
+                        <div class="mt-4 text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Témoignage 3 -->
+                    <div class="bg-light p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4">
+                                <i class="fas fa-user text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Amina S.</h4>
+                                <p class="text-sm text-gray-500">UX Designer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "L'ambiance était excellente et le suivi personnalisé m'a vraiment aidé à progresser. Je n'hésiterai pas à suivre une autre formation ici."
+                        </p>
+                        <div class="mt-4 text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="#" class="hidden inline-flex items-center text-primary font-medium hover:text-secondary transition-all">
+                        Lire tous les témoignages <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Citation du Jour -->
+        <section class="py-16 bg-primary text-white">
+            <div class="container mx-auto px-4 text-center">
+                <i class="fas fa-quote-left text-4xl opacity-20 mb-6"></i>
+                <blockquote class="max-w-3xl mx-auto text-xl md:text-2xl font-medium italic mb-6">
+                    "L'investissement dans la connaissance rapporte les meilleurs intérêts."
+                </blockquote>
+                <p class="font-medium">— Benjamin Franklin</p>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section id="" class="py-16 md:py-24 bg-gradient-to-r from-secondary to-primary text-white clip-cta">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="font-display font-bold text-3xl md:text-4xl mb-6">
+                        Prêt à rejoindre notre prochaine session ?
+                    </h2>
+                    <p class="text-xl mb-8 opacity-90">
+                        Réservez dès maintenant votre place et démarrez votre parcours vers une carrière réussie dans les nouvelles technologies.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#contact" class="hidden bg-white hover:bg-gray-100 text-primary px-6 py-3 rounded-lg font-medium transition-all shadow-lg">
+                            Réserver une formation
+                        </a>
+                        <a href="#contact" class="bg-transparent hover:bg-white/10 border-2 border-white text-white px-6 py-3 rounded-lg font-medium transition-all">
+                            Nous contacter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Newsletter Section -->
+        <section class="py-16 bg-light">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 bg-gradient-to-r from-primary to-secondary p-8 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <i class="fas fa-envelope-open-text text-5xl mb-4"></i>
+                                <h3 class="font-display font-bold text-2xl mb-2">Restez informé</h3>
+                                <p>Abonnez-vous à notre newsletter pour ne rien manquer.</p>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 p-8">
+                            <form id="newsletter-form" class="space-y-4">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                                    <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                    <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                                </div>
+                                <button type="submit" class="w-full bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg font-medium transition-all">
+                                    S'abonner
+                                </button>
+                            </form>
+                            <div id="newsletter-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg">
+                                Merci pour votre inscription ! Vous recevrez bientôt nos actualités.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="font-display font-bold text-3xl md:text-4xl text-dark mb-4">
+                        Contactez-nous
+                    </h2>
+                    <p class="max-w-2xl mx-auto text-lg text-gray-600">
+                        Nous sommes à votre disposition pour répondre à toutes vos questions.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="font-bold text-xl mb-6">Informations de contact</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Email</h4>
+                                    <a href="mailto:veronsleyclerfond673@gmail.com" class="text-primary hover:text-secondary transition-all">
+                                        veronsleyclerfond673@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mr-4 mt-1">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">WhatsApp</h4>
+                                    <a href="https://wa.me/1234567890" class="text-primary hover:text-secondary transition-all">
+                                        +509
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Adresse</h4>
+                                    <p class="text-gray-600">Port-au-Prince, Haiti</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="font-bold text-xl mt-12 mb-6">Réseaux sociaux</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-primary text-gray-700 hover:text-white rounded-full flex items-center justify-center transition-all">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-primary text-gray-700 hover:text-white rounded-full flex items-center justify-center transition-all">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-primary text-gray-700 hover:text-white rounded-full flex items-center justify-center transition-all">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-primary text-gray-700 hover:text-white rounded-full flex items-center justify-center transition-all">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-xl mb-6">Envoyez-nous un message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="first-name" class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+                                    <input type="text" id="first-name" name="first-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                                </div>
+                                <div>
+                                    <label for="last-name" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                                    <input type="text" id="last-name" name="last-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="contact-email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Objet</label>
+                                <input type="text" id="subject" name="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-secondary text-white px-4 py-3 rounded-lg font-medium transition-all">
+                                Envoyer le message
+                            </button>
+                        </form>
+                        <div id="contact-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg">
+                            Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">CFT</div>
+                        <span class="font-display font-bold text-xl text-white"></span>
+                    </a>
+                    <p class="text-gray-400">
+                        Centre de formation professionnelle spécialisé dans les nouvelles technologies.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Accueil</a></li>
+                        <li><a href="#formations" class="text-gray-400 hover:text-white transition-all">Formations</a></li>
+                        <li><a href="#temoignages" class="text-gray-400 hover:text-white transition-all">Témoignages</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-all">À propos</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-all">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Formations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Développement Web</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Mobile</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Data Science</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Cybersécurité</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Cloud Computing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-gray-400 mr-2"></i>
+                            <span class="text-gray-400">PORT-au-Prince</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-gray-400 mr-2"></i>
+                            <a href="tel:+1234567890" class="text-gray-400 hover:text-white transition-all">+509</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gray-400 mr-2"></i>
+                            <a href="mailto:contact@formationpro.com" class="text-gray-400 hover:text-white transition-all">contact@formationpro.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">
+                    © 2023 Centre de Formation Professionnelle. Tous droits réservés.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Form Submissions
+        const newsletterForm = document.getElementById('newsletter-form');
+        const newsletterSuccess = document.getElementById('newsletter-success');
+        
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                newsletterForm.reset();
+                newsletterSuccess.classList.remove('hidden');
+                setTimeout(() => {
+                    newsletterSuccess.classList.add('hidden');
+                }, 5000);
+            });
+        }
+        
+        const contactForm = document.getElementById('contact-form');
+        const contactSuccess = document.getElementById('contact-success');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactForm.reset();
+                contactSuccess.classList.remove('hidden');
+                setTimeout(() => {
+                    contactSuccess.classList.add('hidden');
+                }, 5000);
+            });
+        }
+        
+        // Scroll animations with Anime.js
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate elements on scroll
+            const animateOnScroll = () => {
+                const elements = document.querySelectorAll('.animate-fade-in, [data-animate]');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementPosition < windowHeight - 100) {
+                        if (element.classList.contains('animate-fade-in')) {
+                            anime({
+                                targets: element,
+                                opacity: [0, 1],
+                                translateY: [20, 0],
+                                duration: 800,
+                                easing: 'easeOutQuad'
+                            });
+                        }
+                        
+                        if (element.dataset.animate === 'float') {
+                            anime({
+                                targets: element,
+                                translateY: ['0px', '-15px'],
+                                direction: 'alternate',
+                                loop: true,
+                                duration: 3000,
+                                easing: 'easeInOutSine'
+                            });
+                        }
+                    }
+                });
+            };
+            
+            // Initial check
+            animateOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // Sticky header shadow
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 10) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
